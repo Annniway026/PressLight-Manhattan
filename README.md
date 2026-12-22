@@ -1,8 +1,19 @@
-# Presslight-traffic-control
-Spring26_EECS6892_RL_final_project
+# PressLight Manhattan
 
+**Traffic signal control and reinforcement-learning environment for Manhattan traffic simulation**
 
-1. setting up CityFlow
+A graduate reinforcement learning course project (Columbia University, Spring 2026) exploring adaptive traffic signals with the CityFlow simulator and a Manhattan road network.
+
+## Implementation and evaluation
+
+- Shared CityFlow environment with intersection-level observations, legal phases, clearance timing, lane occupancy, and queue measurements.
+- PressLight-inspired pressure and queue-length rewards for reinforcement learning experiments.
+- Fixed-time, GreenWave, and MaxPressure baseline policies using common signal timing constraints.
+- Seeded comparisons with average travel time, throughput, queue length, completed trips, and phase-switch counts.
+- Synthetic-network logic tests for the environment, road network, rewards, and policies.
+
+This public repository contains the environment, reward functions, baselines, and test infrastructure. The learned-agent entry points are placeholders in this repository. Full Manhattan scenario data and trained-policy results are not included.
+
 ## Environment Setup
 
 This project uses Docker to manage the CityFlow simulation environment.
@@ -14,9 +25,9 @@ This project uses Docker to manage the CityFlow simulation environment.
 
 **1. Build the Docker image** (only needed once)
 
-Navigate to the project root directory (where the Dockerfile is located), then run:
+Navigate to the project root directory (where the dockerfile is located), then run:
 ```powershell
-docker build -t presslight-env .
+docker build -f dockerfile -t presslight-env .
 ```
 
 **2. Start the container**
